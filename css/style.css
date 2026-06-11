@@ -1,0 +1,304 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: url('../images/fundo-restaurante.jpg') center/cover fixed;
+    color: #f0ece4;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 0;
+}
+
+.card, .card-wide {
+    position: relative;
+    z-index: 1;
+    background: rgba(40,34,28,0.92);
+    border: 1px solid #5a4e42;
+    border-radius: 10px;
+    padding: 36px 32px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+
+.card-wide { max-width: 740px; }
+
+h1 {
+    font-size: 1.6rem;
+    color: #d4a85a;
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+p {
+    color: rgba(135, 135, 135, 0.737)
+}
+
+.subtitulo {
+    text-align: center;
+    color: #b0a090;
+    font-size: 0.88rem;
+    margin-bottom: 22px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 13px;
+    border: 1px solid #5a4e42;
+    border-radius: 6px;
+    background: #1e1a16;
+    color: #f0ece4;
+    font-size: 0.93rem;
+    font-family: Georgia, serif;
+    box-sizing: border-box;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #d4a85a;
+}
+
+label {
+    display: block;
+    font-size: 0.82rem;
+    color: #b0a090;
+    margin-bottom: 4px;
+}
+
+input[type="submit"] {
+    background: #d4a85a;
+    color: #1e1a16;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover { background: #bf9245; }
+
+.menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu li a {
+    display: block;
+    padding: 12px 16px;
+    background: #1e1a16;
+    border: 1px solid #5a4e42;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #f0ece4;
+    font-size: 0.92rem;
+    transition: background 0.2s, color 0.2s;
+}
+
+.menu li a:hover {
+    background: #d4a85a;
+    color: #1e1a16;
+    border-color: #d4a85a;
+}
+
+.menu li.sair a {
+    background: #7a2020;
+    border-color: #7a2020;
+    color: #fff;
+}
+
+.menu li.sair a:hover { background: #5e1818; border-color: #5e1818; }
+
+.voltar {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #cf5a5a;
+    text-decoration: none;
+    font-size: 0.88rem;
+}
+
+.voltar::before { content: '← '; }
+.voltar:hover { color: #a03030; }
+
+.msg-ok   { color: #7dbf7d; text-align: center; margin-bottom: 12px; }
+.msg-erro { color: #cf6262; text-align: center; margin-bottom: 12px; }
+
+.divisor {
+    border: none;
+    border-top: 1px solid #5a4e42;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 0.87rem;
+}
+
+table th {
+    background: #1e1a16;
+    color: #d4a85a;
+    padding: 9px 10px;
+    text-align: left;
+    border-bottom: 1px solid #5a4e42;
+}
+
+table td { padding: 9px 10px; border-bottom: 1px solid #3a3228; }
+
+table a {
+    text-decoration: none;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    margin-right: 6px;
+}
+
+table a.alterar, .produto-card a.alterar {
+    color: #5aabcf;
+    border: 1px solid #5aabcf;
+}
+
+table a.alterar:hover, .produto-card a.alterar:hover {
+    background: #5aabcf;
+    color: #1e1a16;
+}
+
+table a.excluir, .produto-card a.excluir {
+    color: #cf5a5a;
+    border: 1px solid #cf5a5a;
+}
+
+table a.excluir:hover, .produto-card a.excluir:hover {
+    background: #cf5a5a;
+    color: #fff;
+}
+
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.produto-card {
+    background: #1e1a16;
+    border: 1px solid #5a4e42;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.produto-card img { width: 100%; height: 110px; object-fit: cover; }
+.produto-info { padding: 10px; }
+.produto-nome { font-size: 0.88rem; margin-bottom: 4px; }
+.produto-preco { font-size: 0.84rem; color: #d4a85a; }
+.produto-categoria { font-size: 0.76rem; color: #b0a090; margin-top: 2px; }
+.produto-card a { text-decoration: none; padding: 3px 8px; border-radius: 4px; font-size: 0.82rem; margin-right: 4px; }
+
+/* ---- Abas com checkbox ---- */
+.aba-radio { display: none; }
+
+.abas {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #5a4e42;
+    padding-bottom: 10px;
+}
+
+.aba-label {
+    padding: 8px 16px;
+    background: #1e1a16;
+    border: 1px solid #5a4e42;
+    border-radius: 6px;
+    color: #b0a090;
+    font-family: Georgia, serif;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.aba-label:hover { border-color: #d4a85a; color: #d4a85a; }
+
+.aba-conteudo { display: none; }
+
+#aba1:checked ~ .abas label[for="aba1"],
+#aba2:checked ~ .abas label[for="aba2"],
+#aba3:checked ~ .abas label[for="aba3"] {
+    background: #d4a85a;
+    border-color: #d4a85a;
+    color: #1e1a16;
+    font-weight: bold;
+}
+
+#aba1:checked ~ .conteudos .conteudo1,
+#aba2:checked ~ .conteudos .conteudo2,
+#aba3:checked ~ .conteudos .conteudo3 { display: block; }
+
+/* Primeira aba ativa por padrão */
+.conteudo1 { display: block; }
+#aba2:checked ~ .conteudos .conteudo1,
+#aba3:checked ~ .conteudos .conteudo1 { display: none; }
+
+/* Comprovante */
+.comprovante {
+    background: #1e1a16;
+    border: 1px dashed #d4a85a;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 16px;
+    font-family: 'Courier New', monospace;
+}
+
+.comprovante h2 { text-align: center; color: #d4a85a; font-size: 1rem; margin-bottom: 4px; }
+.comprovante .linha { border-top: 1px dashed #5a4e42; margin: 10px 0; }
+.comprovante p { font-size: 0.85rem; margin-bottom: 4px; }
+.comprovante .total { font-size: 1rem; font-weight: bold; color: #d4a85a; text-align: right; }
+
+.btn-imprimir {
+    width: 100%;
+    padding: 11px;
+    background: #4a6a4a;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.btn-imprimir:hover { background: #3a5a3a; }
+
+@media print {
+    body * { visibility: hidden; }
+    .comprovante, .comprovante * { visibility: visible; }
+    .comprovante { position: absolute; top: 0; left: 0; width: 100%; border: none; }
+    .btn-imprimir { display: none; }
+}
+
+@media (max-width: 600px) {
+    .card, .card-wide { padding: 22px 14px; max-width: 100%; }
+    h1 { font-size: 1.25rem; }
+    table { font-size: 0.78rem; }
+    table th, table td { padding: 6px; }
+    .produtos-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    .produto-card img { height: 90px; }
+}
